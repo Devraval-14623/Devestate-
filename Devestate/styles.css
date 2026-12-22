@@ -137,6 +137,9 @@ h1, h2, h3, p { margin-top: 0; }
 .location-copy address { max-width: 440px; margin-bottom: 22px; color: #5f6a71; font-size: 15px; font-style: normal; line-height: 1.8; }
 .location-owner { margin: -8px 0 22px; color: #5f6a71; font-size: 14px; }
 .location-owner a { color: #204267; font-weight: 700; }
+.location-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 28px; }
+.location-actions .button { min-width: 150px; min-height: 52px; justify-content: center; gap: 10px; }
+.location-actions .button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .location-phones { margin-top: 38px; padding-top: 22px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 11px 18px; }
 .location-phones .eyebrow { grid-column: 1 / -1; margin-bottom: 3px; }
 .location-phones a { color: var(--navy); font-size: 15px; font-weight: 600; }
