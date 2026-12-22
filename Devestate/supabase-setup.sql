@@ -86,6 +86,10 @@ begin
   end if;
 
   normalized_phone := pg_catalog.regexp_replace(new.phone, '[^0-9]', '', 'g');
+  if pg_catalog.length(normalized_phone) not between 3 and 20 then
+    raise exception 'Phone number must contain between 3 and 20 digits.';
+  end if;
+
   perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(normalized_phone, 0));
   select pg_catalog.count(*)::integer
     into recent_submissions
