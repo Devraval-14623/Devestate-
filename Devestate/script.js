@@ -58,6 +58,17 @@ function describeError(error) {
   return error && error.message ? error.message : "An unexpected error occurred. Please try again.";
 }
 
+function describeInquiryError(error) {
+  if (
+    error &&
+    (error.code === "PGRST205" ||
+      (typeof error.message === "string" && error.message.includes("public.inquiries")))
+  ) {
+    return "Inquiry storage is not initialized. In your Supabase dashboard, open SQL Editor and run Devestate/supabase-setup.sql, then retry. If you have just run it, wait a minute and try again.";
+  }
+  return describeError(error);
+}
+
 function getFaqAnswer(question) {
   const text = question.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").trim();
   if (/\b(hi|hello|hey|good morning|good afternoon)\b/.test(text)) {
@@ -562,7 +573,7 @@ inquiryForm.addEventListener("submit", async (event) => {
     inquiryForm.reset();
     setFeedback(inquiryFeedback, "Thank you. Your inquiry has been sent to Dev Estate.", "success");
   } catch (error) {
-    setFeedback(inquiryFeedback, `We couldn't save your inquiry: ${describeError(error)}. Please call +91 93740 93975 instead.`, "error");
+    setFeedback(inquiryFeedback, `We couldn't save your inquiry: ${describeInquiryError(error)} Please call +91 93740 93975 instead.`, "error");
   } finally {
     button.disabled = false;
     button.innerHTML = 'Send inquiry <span aria-hidden="true">⟶</span>';
