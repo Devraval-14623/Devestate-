@@ -289,9 +289,10 @@
               <label>Image URL<input name="image_url" type="url" /></label>
               <label>Description<textarea name="description" rows="3"></textarea></label>
               <div class="admin-form-row">
-                <label>Visibility<select name="visibility"><option value="admin_only">Admin only</option><option value="public">Public</option></select></label>
-                <label>Status<select name="status"><option value="draft">Draft</option><option value="published">Published</option></select></label>
+                <label>Visibility<select name="visibility"><option value="admin_only">Admin only (private)</option><option value="public">Public (visible to visitors)</option></select></label>
+                <label>Status<select name="status"><option value="draft">Draft (not live)</option><option value="published">Published (live)</option></select></label>
               </div>
+              <p class="admin-publish-note">Visitors can see this project only when it is set to both Public and Published. Admin-only or draft projects stay private.</p>
               <div class="admin-form-actions">
                 <button class="button button-navy" type="submit">Save project <span aria-hidden="true">⟶</span></button>
                 <button class="admin-cancel-edit" data-cancel-edit type="button" hidden>Cancel edit</button>
@@ -319,9 +320,10 @@
               <label>Image URL<input name="image_url" type="url" /></label>
               <label>Description<textarea name="description" rows="3"></textarea></label>
               <div class="admin-form-row">
-                <label>Visibility<select name="visibility"><option value="admin_only">Admin only</option><option value="public">Public</option></select></label>
-                <label>Status<select name="status"><option value="draft">Draft</option><option value="published">Published</option></select></label>
+                <label>Visibility<select name="visibility"><option value="admin_only">Admin only (private)</option><option value="public">Public (visible to visitors)</option></select></label>
+                <label>Status<select name="status"><option value="draft">Draft (not live)</option><option value="published">Published (live)</option></select></label>
               </div>
+              <p class="admin-publish-note">Visitors can see this property only when it is set to both Public and Published. Admin-only or draft properties stay private.</p>
               <div class="admin-form-actions">
                 <button class="button button-navy" type="submit">Save property <span aria-hidden="true">⟶</span></button>
                 <button class="admin-cancel-edit" data-cancel-edit type="button" hidden>Cancel edit</button>
