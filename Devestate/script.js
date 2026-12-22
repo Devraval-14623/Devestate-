@@ -17,6 +17,12 @@ const publicProjectsSection = document.querySelector("#public-projects");
 const publicPropertiesSection = document.querySelector("#public-properties");
 const publicProjectCards = document.querySelector("#public-project-cards");
 const publicPropertyCards = document.querySelector("#public-property-cards");
+const chatbotPanel = document.querySelector("#chatbot-panel");
+const chatbotToggle = document.querySelector("#chatbot-toggle");
+const chatbotClose = document.querySelector("#chatbot-close");
+const chatbotForm = document.querySelector("#chatbot-form");
+const chatbotInput = document.querySelector("#chatbot-input");
+const chatbotMessages = document.querySelector("#chatbot-messages");
 let adminProjects = [];
 let adminProperties = [];
 
@@ -51,6 +57,61 @@ function describeError(error) {
   console.error(error);
   return error && error.message ? error.message : "An unexpected error occurred. Please try again.";
 }
+
+function getFaqAnswer(question) {
+  const text = question.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").trim();
+  if (/\b(hi|hello|hey|good morning|good afternoon)\b/.test(text)) {
+    return "Hello! Are you looking to buy, sell, or rent? I can also share our office location or phone number.";
+  }
+  if (/\b(call|phone|mobile|number|contact|email|speak)\b/.test(text)) {
+    return "Call Dev Estate at +91 93740 93975 or +91 99240 93975, or email vinodraval975@gmail.com.";
+  }
+  if (/\b(map|direction|address|location|office|visit|where)\b/.test(text)) {
+    return "Our office is at 40/469, Paras Nagar, near Parasnagar A.M.T.S. Bus Stand, Sola Road, Naranpura, Ahmedabad, Gujarat 380063. Use the Open map button in the location section for directions.";
+  }
+  if (/\b(listing|property|commercial|hotel|office space|parking|square feet|sq ?ft|area|available|availability|price)\b/.test(text)) {
+    return "The website describes a commercial space of about 7,250 sq. ft. near Geeta Mandir S.T. Stand, with parking details stated in the listing. Details and availability have not been independently verified; please call Dev Estate to confirm current terms.";
+  }
+  if (/\b(buy|purchase|sell|sale|rent|residential|service)\b/.test(text)) {
+    return "Dev Estate helps with residential and commercial property for sale, purchase, and rent in Ahmedabad. Share your requirements using the inquiry form or call us.";
+  }
+  if (/\b(inquiry|enquir|message|form|help|human|agent)\b/.test(text)) {
+    return "You can send your name, phone number, and requirements through the inquiry form on this page. For direct help, call +91 93740 93975.";
+  }
+  return "I can answer questions about buying, selling, renting, the listed property, our Ahmedabad office, or how to contact us. For anything else, call +91 93740 93975.";
+}
+
+function appendChatMessage(message, type) {
+  const item = document.createElement("p");
+  item.className = `chatbot-message chatbot-${type}`;
+  item.textContent = message;
+  chatbotMessages.append(item);
+  while (chatbotMessages.children.length > 40) chatbotMessages.firstElementChild.remove();
+  chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+}
+
+function setChatbotOpen(open) {
+  chatbotPanel.hidden = !open;
+  chatbotToggle.setAttribute("aria-expanded", String(open));
+  if (open) chatbotInput.focus();
+  else chatbotToggle.focus();
+}
+
+chatbotToggle.addEventListener("click", () => setChatbotOpen(chatbotPanel.hidden));
+chatbotClose.addEventListener("click", () => setChatbotOpen(false));
+chatbotForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const question = chatbotInput.value.trim();
+  if (!question) return;
+
+  appendChatMessage(question, "question");
+  appendChatMessage(getFaqAnswer(question), "answer");
+  chatbotForm.reset();
+  chatbotInput.focus();
+});
+chatbotPanel.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") setChatbotOpen(false);
+});
 
 function isAdminRoute() {
   return window.location.hash === "#admin";
@@ -475,18 +536,26 @@ inquiryForm.addEventListener("submit", async (event) => {
   }
 
   const formData = new FormData(inquiryForm);
+  const fullName = String(formData.get("name") || "").trim();
+  const phone = String(formData.get("phone") || "").trim();
+  const email = String(formData.get("email") || "").trim();
+  const message = String(formData.get("message") || "").trim();
+  if (!fullName || !phone || !message) {
+    setFeedback(inquiryFeedback, "Please complete all required fields.", "error");
+    return;
+  }
+
   const button = inquiryForm.querySelector('button[type="submit"]');
   button.disabled = true;
   button.textContent = "Sending…";
 
   try {
     const { error } = await supabaseClient.from("inquiries").insert({
-      full_name: String(formData.get("name")).trim(),
-      phone: String(formData.get("phone")).trim(),
-      email: String(formData.get("email") || "").trim(),
+      full_name: fullName,
+      phone,
+      email,
       interest: String(formData.get("interest") || "").trim(),
-      message: String(formData.get("message")).trim(),
-      status: "new",
+      message,
     });
     if (error) throw error;
 

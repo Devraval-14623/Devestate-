@@ -8,6 +8,11 @@
       content="Residential and commercial property for sale, purchase or rent in Ahmedabad. Speak with Dev Estate."
     />
     <meta name="theme-color" content="#1b304e" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' https: data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+    />
     <title>Dev Estate | Buy, Sell &amp; Rent Property in Ahmedabad</title>
     <link rel="icon" href="assets/dev-estate-logo.png" />
     <link rel="stylesheet" href="styles.css" />
@@ -199,9 +204,9 @@
             <p>Share a few details and your inquiry will be sent securely to Dev Estate.</p>
             <form id="inquiry-form">
               <div class="form-grid">
-                <label>Your name *<input name="name" autocomplete="name" required /></label>
-                <label>Phone number *<input name="phone" type="tel" autocomplete="tel" required /></label>
-                <label>Email address<input name="email" type="email" autocomplete="email" /></label>
+                <label>Your name *<input name="name" autocomplete="name" maxlength="120" required /></label>
+                <label>Phone number *<input name="phone" type="tel" autocomplete="tel" minlength="3" maxlength="40" required /></label>
+                <label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" /></label>
                 <label>Property interest
                   <select name="interest">
                     <option value="">Choose an option</option>
@@ -213,7 +218,7 @@
                     <option>Other</option>
                   </select>
                 </label>
-                <label class="form-message">How can we help? *<textarea name="message" rows="3" required></textarea></label>
+                <label class="form-message">How can we help? *<textarea name="message" rows="3" maxlength="5000" required></textarea></label>
               </div>
               <button class="button button-lime form-submit" type="submit">Send inquiry <span aria-hidden="true">⟶</span></button>
             </form>
@@ -230,6 +235,30 @@
         </div>
       </section>
     </main>
+
+    <div class="chatbot" id="faq-chatbot">
+      <section class="chatbot-panel" id="chatbot-panel" aria-labelledby="chatbot-title" hidden>
+        <header class="chatbot-header">
+          <div>
+            <p class="eyebrow">Dev Estate help</p>
+            <h2 id="chatbot-title">Ask a quick question</h2>
+          </div>
+          <button class="chatbot-close" id="chatbot-close" type="button" aria-label="Close chat">×</button>
+        </header>
+        <div class="chatbot-messages" id="chatbot-messages" role="log" aria-live="polite" aria-relevant="additions">
+          <p class="chatbot-message chatbot-answer">Hello! I can help with our property services, office location, listed opportunity, and contact details.</p>
+        </div>
+        <form class="chatbot-form" id="chatbot-form">
+          <label class="visually-hidden" for="chatbot-input">Type your question</label>
+          <input id="chatbot-input" name="question" maxlength="500" placeholder="Type your question…" autocomplete="off" required />
+          <button type="submit" aria-label="Send question">Send</button>
+        </form>
+        <p class="chatbot-privacy">FAQ only. Messages stay in this browser and are not stored.</p>
+      </section>
+      <button class="chatbot-toggle" id="chatbot-toggle" type="button" aria-expanded="false" aria-controls="chatbot-panel">
+        <span aria-hidden="true">✦</span> Ask Dev Estate
+      </button>
+    </div>
 
     <section class="admin-panel" id="admin" aria-labelledby="admin-title" hidden>
       <div class="container">
