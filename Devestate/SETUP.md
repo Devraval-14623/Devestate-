@@ -21,6 +21,6 @@ The site uses Supabase for inquiry storage, admin sign-in, and property/project 
    };
    ```
 
-5. Serve/deploy the site over HTTP(S), then open `#admin` and sign in. The website must not be opened as a `file://` URL for Supabase requests.
+5. Push to `main` to publish the website through the repository's existing GitHub Pages setup. The root page redirects visitors to `Devestate/`. Open `#admin` and sign in. The website must not be opened as a `file://` URL for Supabase requests.
 
 Projects and properties start as drafts and admin-only. To display one publicly, select **Published** and **Public** when creating it. Row-level security also prevents unauthenticated visitors from reading admin-only records or inquiries.
