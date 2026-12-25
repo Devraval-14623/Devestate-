@@ -62,7 +62,7 @@ function describeInquiryError(error) {
   if (
     error &&
     (error.code === "PGRST205" ||
-      (typeof error.message === "string" && error.message.includes("public.inquiries")))
+      (typeof error.message === "string" && error.message.includes("public.dev_estate_inquiries")))
   ) {
     return "Inquiry storage is not initialized. In your Supabase dashboard, open SQL Editor and run Devestate/supabase-setup.sql, then retry. If you have just run it, wait a minute and try again.";
   }
@@ -261,13 +261,13 @@ async function loadPublicListings() {
 
   const [projectsResult, propertiesResult] = await Promise.all([
     supabaseClient
-      .from("projects")
+      .from("dev_estate_projects")
       .select("id, title, description, location, image_url")
       .eq("visibility", "public")
       .eq("status", "published")
       .order("created_at", { ascending: false }),
     supabaseClient
-      .from("properties")
+      .from("dev_estate_properties")
       .select("id, title, property_type, transaction_type, price, area_sqft, bedrooms, bathrooms, parking, location, address, description, image_url")
       .eq("visibility", "public")
       .eq("status", "published")
@@ -405,9 +405,9 @@ function renderProjectOptions(projects) {
 
 async function loadAdminRecords() {
   const [projectsResult, propertiesResult, inquiriesResult] = await Promise.all([
-    supabaseClient.from("projects").select("*").order("created_at", { ascending: false }),
-    supabaseClient.from("properties").select("*").order("created_at", { ascending: false }),
-    supabaseClient.from("inquiries").select("*").order("created_at", { ascending: false }),
+    supabaseClient.from("dev_estate_projects").select("*").order("created_at", { ascending: false }),
+    supabaseClient.from("dev_estate_properties").select("*").order("created_at", { ascending: false }),
+    supabaseClient.from("dev_estate_inquiries").select("*").order("created_at", { ascending: false }),
   ]);
 
   const error = projectsResult.error || propertiesResult.error || inquiriesResult.error;
@@ -429,7 +429,7 @@ async function loadAdminRecords() {
 }
 
 async function authorizeAdmin() {
-  const { data, error } = await supabaseClient.rpc("is_dev_estate_admin");
+  const { data, error } = await supabaseClient.rpc("dev_estate_is_admin");
   if (error) {
     await supabaseClient.auth.signOut();
     showLogin(`Could not verify admin access: ${error.message}`, "error");
@@ -561,7 +561,7 @@ inquiryForm.addEventListener("submit", async (event) => {
   button.textContent = "Sending…";
 
   try {
-    const { error } = await supabaseClient.from("inquiries").insert({
+    const { error } = await supabaseClient.from("dev_estate_inquiries").insert({
       full_name: fullName,
       phone,
       email,
@@ -679,7 +679,7 @@ inquiriesList.addEventListener("change", async (event) => {
   statusSelect.disabled = true;
   try {
     const { error } = await supabaseClient
-      .from("inquiries")
+      .from("dev_estate_inquiries")
       .update({ status: statusSelect.value })
       .eq("id", statusSelect.dataset.inquiryStatus);
     if (error) throw error;

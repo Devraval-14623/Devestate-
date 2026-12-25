@@ -1,6 +1,5 @@
 window.DEV_ESTATE_SUPABASE = {
-  // Copy these public values from your Supabase project's API settings.
-  // Never put a service_role key here.
-  url: "https://sgvfgocnzhtwjanlmcdr.supabase.co",
-  anonKey: "sb_publishable_FxhT4erBnY-qAFGsU0ljFQ_U1Fe47tB",
+  // This publishable key is public; database access is restricted by RLS.
+  url: "https://kumgthflgivumasgsvao.supabase.co",
+  anonKey: "sb_publishable_e9Nx2zA1Fht6O3KFaZCQkg_eK0qHsdr",
 };
